@@ -1,0 +1,20 @@
+# @package analysis
+docking:
+  engine: vina  # vina | gnina
+  exhaustiveness: 8
+  box_size: [20.0, 20.0, 20.0]
+
+md:
+  enabled: false  # requires the `md` extra and real compute; opt-in
+  equilibration_ns: 1.0
+  production_ns: 100.0
+  temperature_K: 300.0
+
+synthesis:
+  sa_threshold: 4.5
+  max_retro_steps: 5
+  retro_engine: heuristic  # heuristic | ibm_rxn | askcos
+
+report:
+  top_k: 10
+  chemical_space_method: umap

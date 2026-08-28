@@ -1,0 +1,14 @@
+# @package data
+name: crossdocked2020
+processed_dir: data/processed/crossdocked2020
+batch_size: 16
+num_workers: 4
+augmentation:
+  random_rigid: true
+  translation_scale: 5.0
+  coordinate_noise_sigma: 0.1
+
+# Raw CrossDocked2020 is distributed by the Gnina project; see
+# https://github.com/gnina/models/tree/master/data/CrossDocked2020 and
+# scripts/preprocess_dataset.py for turning it into `processed_dir`.
+raw_source_url: "https://bits.csb.pitt.edu/files/crossdock2020/"

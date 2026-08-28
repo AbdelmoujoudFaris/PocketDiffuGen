@@ -1,0 +1,21 @@
+# @package training
+name: rl_finetune
+lr: 1e-6
+num_iterations: 1000
+batch_size: 16
+num_ligand_atoms: 30
+baseline_momentum: 0.9
+ppo_clip_ratio: 0.2
+ppo_epochs_per_batch: 4
+grad_clip: 1.0
+
+reward_weights:
+  qed: 1.0
+  lipinski: 1.0
+  logp_window: 0.5
+  diversity: 0.5
+  synthetic_accessibility: 1.0
+  binding_affinity: 0.0   # enable once a BindingAffinityPredictor is configured
+  admet: 0.0               # enable once an ADMETPredictor is configured
+
+pretrained_checkpoint: checkpoints/diffusion/epoch_final.pt

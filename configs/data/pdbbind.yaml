@@ -1,0 +1,13 @@
+# @package data
+name: pdbbind
+processed_dir: data/processed/pdbbind
+batch_size: 16
+num_workers: 4
+augmentation:
+  random_rigid: true
+  translation_scale: 5.0
+  coordinate_noise_sigma: 0.1
+
+# PDBbind requires a (free, academic) license/registration:
+# http://www.pdbbind.org.cn/
+raw_source_url: "http://www.pdbbind.org.cn/download.php"

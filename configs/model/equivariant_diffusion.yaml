@@ -1,0 +1,21 @@
+# @package model
+name: equivariant_diffusion
+
+pocket_encoder:
+  hidden_dim: 128
+  out_dim: 128
+  num_layers: 4
+  knn_k: 16
+  esm_dim: 0  # set to 1280 to condition on ESM-2 (esm2_t33_650M_UR50D) embeddings
+
+diffusion:
+  hidden_dim: 256
+  num_layers: 8
+  cond_dropout: 0.1  # classifier-free guidance training dropout
+
+schedule:
+  s: 0.008  # cosine schedule offset
+
+sampling:
+  num_steps: 200
+  guidance_scale: 1.0

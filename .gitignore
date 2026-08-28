@@ -1,0 +1,51 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+
+# Data & checkpoints (large artifacts, not tracked)
+data/raw/
+data/processed/
+data/pocket_cache/
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+
+# Experiment tracking
+wandb/
+outputs/
+multirun/
+.hydra/
+
+# Analysis outputs
+analysis_runs/
+*.pdb.tmp
+*.dcd
+*.xtc
+*.trr
+
+# Coverage / test artifacts
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Docs build
+site/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Notebooks
+.ipynb_checkpoints/
