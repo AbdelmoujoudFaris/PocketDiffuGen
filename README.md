@@ -28,67 +28,70 @@ PocketDiffuGEN generates ligands *inside a protein's 3D binding pocket* using an
 
 ```mermaid
 flowchart TB
-    subgraph Input
-        PDB[Protein structure<br/>PDB / AlphaFold model]
-    end
 
-    PDB --> PD[Pocket detection<br/>Co-crystal cutoff or fpocket]
-    PD --> FEAT[Pocket featurization<br/>Atom type + residue type + ESM-2 embeddings]
-    FEAT --> PE[PocketEncoder<br/>EGNN + E(3)-invariant readout]
+    PDB["Protein structure<br/>PDB or AlphaFold model"]
 
-    PE -->|Pocket context h, x| DIFF[EquivariantDiffusionModel<br/>EGNN denoiser + classifier-free guidance]
-    NOISE[Gaussian noise<br/>Atom types + 3D coordinates] --> DIFF
+    PD["Pocket detection<br/>Co-crystal cutoff or fpocket"]
 
-    DIFF -->|T reverse-diffusion steps| SAMPLER[DiffusionSampler]
-    SAMPLER --> DECODE[decode_to_mols<br/>RDKit bond perception]
+    FEAT["Pocket featurization<br/>Atom type + residue type + ESM-2"]
 
-    DECODE --> PLANNER[SynthesisPlanner<br/>SA Score + retrosynthesis ≤ 5 steps]
-    PLANNER -->|Accepted| ANALYSIS[Analysis suite]
-    PLANNER -->|Rejected| DROP[Discarded]
+    PE["PocketEncoder<br/>EGNN + E(3)-invariant readout"]
 
-    ANALYSIS --> DOCK[Docking<br/>Vina / GNINA]
-    ANALYSIS --> ADMET[ADMET + off-target panel]
-    ANALYSIS --> NOV[Scaffold + patent novelty]
-    ANALYSIS --> REPORT[Self-contained HTML report]
+    NOISE["Gaussian noise<br/>Atom types + 3D coordinates"]
 
-    ASSAY[Experimental assay results<br/>IC50 / toxicity / solubility] --> SURR[SurrogateAffinityModel]
-    SURR -->|Reward-weight update| RL[RL fine-tuning<br/>REINFORCE / PPO / DDPO-style]
-    RL -.->|Parameter updates| DIFF
+    DIFF["EquivariantDiffusionModel<br/>EGNN denoiser + classifier-free guidance"]
 
-    REPORT -.->|Top candidates tested experimentally| ASSAY
+    SAMPLER["DiffusionSampler"]
+
+    DECODE["decode_to_mols<br/>RDKit bond perception"]
+
+    PLANNER["SynthesisPlanner<br/>SA Score + retrosynthesis up to 5 steps"]
+
+    ANALYSIS["Analysis suite"]
+
+    DROP["Discarded"]
+
+    DOCK["Docking<br/>Vina / GNINA"]
+
+    ADMET["ADMET + off-target panel"]
+
+    NOV["Scaffold + patent novelty"]
+
+    REPORT["Self-contained HTML report"]
+
+    ASSAY["Experimental assay results<br/>IC50 / toxicity / solubility"]
+
+    SURR["SurrogateAffinityModel"]
+
+    RL["RL fine-tuning<br/>REINFORCE / PPO / DDPO-style"]
+
+
+    PDB --> PD
+    PD --> FEAT
+    FEAT --> PE
+
+    PE -->|"Pocket context h, x"| DIFF
+    NOISE --> DIFF
+
+    DIFF -->|"T reverse-diffusion steps"| SAMPLER
+    SAMPLER --> DECODE
+
+    DECODE --> PLANNER
+
+    PLANNER -->|"Accepted"| ANALYSIS
+    PLANNER -->|"Rejected"| DROP
+
+    ANALYSIS --> DOCK
+    ANALYSIS --> ADMET
+    ANALYSIS --> NOV
+    ANALYSIS --> REPORT
+
+    ASSAY --> SURR
+    SURR -->|"Reward update"| RL
+    RL -.->|"Parameter updates"| DIFF
+
+    REPORT -.->|"Top candidates tested experimentally"| ASSAY
 ```
-
-**Reverse-diffusion sampling and RL fine-tuning, in detail:**
-
-```mermaid
-sequenceDiagram
-    participant U as User
-    participant S as DiffusionSampler
-    participant M as EquivariantDiffusionModel
-    participant D as decode_to_mols
-    participant R as CompositeReward
-    participant F as ReinforceFineTuner
-
-    U->>S: sample(pocket_h, pocket_x, num_ligand_atoms)
-    loop T reverse steps
-        S->>M: eps_h, eps_x, eps_c = model(z_t, t, pocket)
-        M-->>S: classifier-free guidance (cond + uncond)
-        S->>S: posterior mean/var -> sample z_{t-1}
-    end
-    S-->>D: final atom types + coordinates
-    D-->>U: RDKit Mol (or None if undecodable)
-
-    Note over F: RL fine-tuning loop (frozen rollout, then re-scored)
-    F->>S: sample(..., record_states=True) [no grad]
-    S-->>F: full frozen trajectory z_T..z_0
-    F->>D: decode(z_0)
-    F->>R: reward(mols)
-    R-->>F: composite reward per molecule
-    F->>S: score_trajectory(frozen trajectory) [with grad]
-    S-->>F: log p_theta(z_{t-1}|z_t) under current params
-    F->>F: REINFORCE/PPO gradient step on log-prob * advantage
-```
-
 ---
 
 ## Repository structure
