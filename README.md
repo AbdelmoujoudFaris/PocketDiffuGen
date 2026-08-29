@@ -32,28 +32,30 @@ flowchart TB
         PDB[Protein structure<br/>PDB / AlphaFold model]
     end
 
-    PDB --> PD[Pocket detection<br/>co-crystal cutoff or fpocket]
-    PD --> FEAT[Pocket featurization<br/>atom type + residue type + ESM-2]
-    FEAT --> PE[PocketEncoder<br/>EGNN, E(3)-invariant readout]
+    PDB --> PD[Pocket detection<br/>Co-crystal cutoff or fpocket]
+    PD --> FEAT[Pocket featurization<br/>Atom type + residue type + ESM-2 embeddings]
+    FEAT --> PE[PocketEncoder<br/>EGNN + E(3)-invariant readout]
 
-    PE -->|pocket context h, x| DIFF[EquivariantDiffusionModel<br/>EGNN denoiser, classifier-free guidance]
-    NOISE[Gaussian noise<br/>atom types + 3D coords] --> DIFF
+    PE -->|Pocket context h, x| DIFF[EquivariantDiffusionModel<br/>EGNN denoiser + classifier-free guidance]
+    NOISE[Gaussian noise<br/>Atom types + 3D coordinates] --> DIFF
+
     DIFF -->|T reverse-diffusion steps| SAMPLER[DiffusionSampler]
     SAMPLER --> DECODE[decode_to_mols<br/>RDKit bond perception]
 
-    DECODE --> PLANNER[SynthesisPlanner<br/>SAscore + retrosynthesis <= 5 steps]
-    PLANNER -->|accepted| ANALYSIS[Analysis suite]
-    PLANNER -->|rejected| DROP[discarded]
+    DECODE --> PLANNER[SynthesisPlanner<br/>SA Score + retrosynthesis ≤ 5 steps]
+    PLANNER -->|Accepted| ANALYSIS[Analysis suite]
+    PLANNER -->|Rejected| DROP[Discarded]
 
     ANALYSIS --> DOCK[Docking<br/>Vina / GNINA]
     ANALYSIS --> ADMET[ADMET + off-target panel]
     ANALYSIS --> NOV[Scaffold + patent novelty]
     ANALYSIS --> REPORT[Self-contained HTML report]
 
-    ASSAY[Real assay results<br/>IC50 / tox / solubility] --> SURR[SurrogateAffinityModel]
-    SURR -->|reward weight update| RL[RL fine-tuning<br/>REINFORCE / PPO, DDPO-style]
-    RL -.->|updates| DIFF
-    REPORT -.->|top candidates tested in wet lab| ASSAY
+    ASSAY[Experimental assay results<br/>IC50 / toxicity / solubility] --> SURR[SurrogateAffinityModel]
+    SURR -->|Reward-weight update| RL[RL fine-tuning<br/>REINFORCE / PPO / DDPO-style]
+    RL -.->|Parameter updates| DIFF
+
+    REPORT -.->|Top candidates tested experimentally| ASSAY
 ```
 
 **Reverse-diffusion sampling and RL fine-tuning, in detail:**
