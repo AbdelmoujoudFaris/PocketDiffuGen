@@ -6,7 +6,11 @@
   - ORCID:  https://orcid.org/0000-0003-0781-6523
   
 ## Tools used in development
-[COMPLETE TRUTHFULLY. For example: whether AI coding assistants, code generators or templates were used, for which parts, and how the author reviewed and modified the output. Delete this section only if no such tools were used.]
+The project was independently conceived, developed, and implemented by the author. The author designed the architecture, wrote and integrated the source code, made the technical decisions, and performed the testing and validation.
+
+AI-assisted tools (Claude and ChatGPT) were used selectively as supporting tools for coding assistance, troubleshooting, debugging, reviewing code, and improving documentation. The author independently evaluated, modified, and verified any AI-assisted suggestions before incorporating them into the project.
+
+The author retains full responsibility for the software design, implementation, source code, and final release.
 
 ## Contributors
 No external contributors as of the commits in this repository (3 commits on 2026-08-29, all by the author). Any future contributor must accept a contributor agreement (CLA/DCO) before their work is merged, so that licensing can be managed.
