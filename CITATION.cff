@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "PocketDiffuGEN"
+type: software
+version: "0.1.0"
+abstract: >-
+  Research code for 3D protein-pocket-conditioned E(3)-equivariant diffusion
+  for de novo ligand generation, with RL fine-tuning, a synthesis-feasibility
+  planner, an assay-feedback loop and an analysis pipeline. Research scaffold:
+  no pre-trained checkpoints and no benchmark results are provided.
+authors:
+  - family-names: "Faris"
+    given-names: "Abdelmoujoud"
+    # orcid: "https://orcid.org/XXXX-XXXX-XXXX-XXXX"   # add if you have one
+    # affiliation: "..."                                # add only if accurate
+repository-code: "https://github.com/AbdelmoujoudFaris/PocketDiffuGen"
+license: MIT   # change to match the LICENSE of the release you tag
+keywords:
+  - drug design
+  - diffusion models
+  - equivariant neural networks
+  - structure-based drug design
+  - cheminformatics
+# date-released: "YYYY-MM-DD"   # set on the real release date
+# doi: "10.5281/zenodo.XXXXXXX" # add only after Zenodo issues it

@@ -9,7 +9,7 @@ description = "3D pocket-conditioned equivariant diffusion for target-specific d
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "PocketDiffuGEN Contributors" }]
+authors = [{ name = "Abdelmoujoud Faris" }]
 keywords = [
     "drug-design", "diffusion-models", "equivariant-neural-networks",
     "structure-based-drug-design", "cheminformatics", "generative-chemistry",

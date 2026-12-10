@@ -2,7 +2,7 @@
 
 3D pocket-conditioned equivariant diffusion for target-specific de novo drug design, with a closed-loop synthesis-feasibility planner and a comprehensive preclinical analysis pipeline.
 
-See the [project README](https://github.com/pocketdiffugen/pocketdiffugen#readme) for the full overview, or jump straight to:
+See the [project README](https://github.com/AbdelmoujoudFaris/PocketDiffuGen#readme) for the full overview, or jump straight to:
 
 - [Architecture](architecture.md) — how the diffusion model, RL fine-tuning, and synthesis planner fit together
 - [Getting Started](getting_started.md) — installation, external tool setup, first end-to-end run
