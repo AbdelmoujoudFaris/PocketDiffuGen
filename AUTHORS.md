@@ -3,9 +3,8 @@
 ## Author and copyright holder
 - **Abdelmoujoud Faris** — design and implementation of PocketDiffuGEN.
   - GitHub: https://github.com/AbdelmoujoudFaris
-  - ORCID: [ADD IF YOU HAVE ONE]
-  - Affiliation: [ADD ONLY IF ACCURATE, otherwise delete this line]
-
+  - ORCID:  https://orcid.org/0000-0003-0781-6523
+  
 ## Tools used in development
 [COMPLETE TRUTHFULLY. For example: whether AI coding assistants, code generators or templates were used, for which parts, and how the author reviewed and modified the output. Delete this section only if no such tools were used.]
 
